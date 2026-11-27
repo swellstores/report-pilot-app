@@ -23,7 +23,7 @@ export const config: SwellConfig = {
 const DELIVERY_CHECK = '5 seconds';
 
 /**
- * Started by the seven report crons and the "Send a report now" action, which
+ * Started by the hourly scheduled-reports cron and the "Send a report now" action, which
  * return as soon as the run is created. Each step has its own time limit, and
  * a step that finished isn't run again if a later one fails, so nobody is
  * emailed twice. Saving and emailing are never retried themselves, because a
@@ -34,12 +34,16 @@ export default class SendReport {
     const params = req.data as SendParams;
     const validPeriod = params?.period === undefined || PERIODS.includes(params.period);
     const validOnlyTo = params?.only_to === undefined || isEmailAddress(params.only_to);
+    const validWait =
+      params?.wait_minutes === undefined ||
+      (Number.isInteger(params.wait_minutes) && params.wait_minutes > 0 && params.wait_minutes <= 55);
     if (
       !isReportType(params?.type) ||
       typeof params.now !== 'string' ||
       !Number.isFinite(Date.parse(params.now)) ||
       !validPeriod ||
-      !validOnlyTo
+      !validOnlyTo ||
+      !validWait
     ) {
       // Logged without the params themselves, which can hold an address.
       console.error(`send-report started without a valid report type, time, period or address (type ${String(params?.type)}).`);
@@ -52,6 +56,12 @@ export default class SendReport {
     const swell = failOnRefusal(req.swell) as unknown as SwellAPI;
     const { type } = params;
     const label = reportLabel(type);
+
+    // The hourly run starts every due report at once; each waits for its own
+    // minute in the hour so they don't overlap.
+    if (params.wait_minutes) {
+      await step.sleep('wait for its minute', `${params.wait_minutes} minutes`);
+    }
 
     // Read-only, so it's safe to retry.
     const built = await step.do(

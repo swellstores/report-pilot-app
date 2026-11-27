@@ -361,9 +361,9 @@ separately.
 
 | Part | Files |
 | --- | --- |
-| Cron functions, one per report, each running hourly at its own minute (UTC) | `functions/sales-report.ts` (:00), `inventory-report.ts` (:05), `customer-report.ts` (:10), `discount-report.ts` (:15), `product-report.ts` (:20), `cart-report.ts` (:25), `subscription-report.ts` (:30) |
+| One hourly cron for every report, which starts each due report's workflow at its own minute (UTC) | `functions/scheduled-reports.ts`: sales :00, inventory :05, customers :10, discounts :15, products :20, carts :25, subscriptions :30 (`SEND_OFFSET_MINUTES` in `functions/lib/runner.ts`) |
 | "Send a report now" action | `functions/send-report-now.ts`, declared as the `send_now` action in `settings/report-config.json` |
-| Building, saving and emailing a report, in steps | `functions/send-report.ts` (a workflow, started by the crons and the action) |
+| Building, saving and emailing a report, in steps | `functions/send-report.ts` (a workflow, started by the hourly cron and the action) |
 | Preview or send any report on demand | `functions/run-report.ts` (route, not public) |
 | Dashboard address for links | `functions/lib/dashboard.ts`, used by `functions/dashboard-path.ts` (route only the app's components call) and by the functions that start a send, which store the report's dashboard address for its email |
 | Report types, schedule checks and the workflow's steps | `functions/lib/runner.ts` |
@@ -390,8 +390,8 @@ app writes only to its own collections.
 
 ### How a scheduled report runs
 
-Each cron runs every hour. It returns straight away unless it's the store's
-**Send at** hour (`sendHourRun`, 08:00 by default) and the report is due today (`isDueToday`), both in
+The cron runs every hour and checks each report in turn. A report is skipped
+straight away unless it's the store's **Send at** hour (`sendHourRun`, 08:00 by default) and the report is due today (`isDueToday`), both in
 the time zone setting. The two hours after **Send at** start the workflow again
 only if no report of that type was saved since **Send at**, so a run that failed
 before saving its report is retried, and an hour that happens twice when clocks
@@ -399,8 +399,11 @@ go back sends once. When clocks go forward past **Send at**, the next hour that
 exists sends. Retries stop at midnight, so a **Send at** of 22:00 or 23:00 gets
 fewer of them. It then looks up the report's email template
 (`resolveTemplate`, which reads `/:models`, something a workflow isn't allowed
-to do), starts the `send-report` workflow with it, and returns.
-**Send a report now** starts the same workflow, so the dialog doesn't wait.
+to do), starts the `send-report` workflow with it, and returns. The workflow
+first waits for the report's own minute in the hour (none for sales, 5 minutes
+for inventory, and so on up to 30), so the reports keep their send times and
+don't overlap. **Send a report now** starts the same workflow without the wait,
+so the dialog doesn't wait either.
 
 The workflow runs in steps, each with its own time limit, so a large store's
 report isn't cut off by the 10 seconds a function gets:
@@ -491,8 +494,8 @@ be deactivated.
   change in `content/`, change its `.tpl` to match.
 - **Daily breakdown in other time zones.** The server groups dates in UTC, so
   outside UTC each local day is totalled with its own small read (up to 31).
-- **Limits per run:** each function has a 10-second timeout, so the crons and
-  the action, and `run-report` when it sends, only start the `send-report`
+- **Limits per run:** each function has a 10-second timeout, so the hourly cron
+  and the action, and `run-report` when it sends, only start the `send-report`
   workflow, whose build step has 5 minutes. A `run-report` preview (GET) still
   builds inline, so on a very large store it can time out. Recipients are
   emailed one at a time, and each send is checked about 5 seconds later.

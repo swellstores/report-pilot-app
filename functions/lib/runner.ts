@@ -195,6 +195,11 @@ export interface SendParams {
   /** What started it, for the logs. */
   source: 'schedule' | 'action' | 'route';
   /**
+   * Minutes to wait before building. The scheduled run starts every type in the
+   * same hour and staggers them this way, so they don't overlap.
+   */
+  wait_minutes?: number;
+  /**
    * The dashboard's address (`https://…/admin`, or `…/admin/test`), so the email
    * can link to the saved report. Worked out by the function that starts the
    * run: a workflow can't tell the test environment from live.
@@ -283,31 +288,67 @@ export function reportSummary(type: ReportType, report: any) {
 }
 
 /**
- * Entry point for a type's cron, which runs every hour: honour the toggles,
- * then start the `send-report` workflow in the store's send hour (the "Send
- * at" setting, 08:00 local by default) on a day the period is due. The two
- * runs after it start the workflow again only if no report of this type was
- * saved since the send hour, so a run that failed before saving is retried,
- * and an hour that happens twice when clocks go back sends once. When clocks
- * go forward past the send hour, the next hour that exists sends.
+ * Minutes after the hour each type's report starts, as when each had its own
+ * cron (:00, :05 … :30), so the reports keep their send times and don't overlap.
+ */
+export const SEND_OFFSET_MINUTES: Record<ReportType, number> = {
+  sales: 0,
+  inventory: 5,
+  customers: 10,
+  discounts: 15,
+  products: 20,
+  carts: 25,
+  subscriptions: 30,
+};
+
+/**
+ * Entry point for the hourly `scheduled-reports` cron: runs `runScheduled` for
+ * every type with one settings read. A type that fails doesn't stop the others.
+ */
+export async function runAllScheduled(swell: SwellAPI, dashboard?: string, now: Date = new Date()) {
+  const raw = await swell.settings();
+  return Promise.all(
+    REPORT_TYPES.map(async (type) => {
+      try {
+        return await runScheduled(swell, type, dashboard, now, raw);
+      } catch (err: any) {
+        console.error(`${DEFINITIONS[type].label}: scheduled run failed: ${err?.message ?? err}`);
+        return { type, error: String(err?.message ?? err) };
+      }
+    }),
+  );
+}
+
+/**
+ * One type's part of the hourly run: honour the toggles, then start the
+ * `send-report` workflow in the store's send hour (the "Send at" setting, 08:00
+ * local by default) on a day the period is due. The two runs after it start the
+ * workflow again only if no report of this type was saved since the send hour,
+ * so a run that failed before saving is retried, and an hour that happens twice
+ * when clocks go back sends once. When clocks go forward past the send hour, the
+ * next hour that exists sends. The workflow waits for the type's minute in the
+ * hour (`SEND_OFFSET_MINUTES`) before it builds.
  */
 export async function runScheduled(
   swell: SwellAPI,
   type: ReportType,
   dashboard?: string,
   now: Date = new Date(),
+  raw?: SwellSettings,
 ) {
   const definition = DEFINITIONS[type];
-  const settings = definition.settings(await swell.settings());
+  const settings = definition.settings(raw ?? (await swell.settings()));
+
+  // Every other hour of the day returns without a log line, to keep the hourly
+  // runs quiet.
+  const sendRun = sendHourRun(now, settings.timeZone, settings.sendHour);
 
   if (!settings.enabled) {
-    console.log(`${definition.label} skipped: turned off in app settings.`);
+    // Logged once a day, by the send hour's own run.
+    if (sendRun === 0) console.log(`${definition.label} skipped: turned off in app settings.`);
     return { type, skipped: 'disabled' };
   }
 
-  // Every other hour of the day returns here without a log line, to keep the
-  // hourly runs quiet.
-  const sendRun = sendHourRun(now, settings.timeZone, settings.sendHour);
   if (sendRun === null) {
     return { type, skipped: 'not_send_hour', timezone: settings.timeZone };
   }
@@ -323,7 +364,13 @@ export async function runScheduled(
     return { type, skipped: 'already_saved', period: settings.period };
   }
 
-  const run = await startSend(swell, { type, now: now.toISOString(), source: 'schedule', dashboard });
+  const run = await startSend(swell, {
+    type,
+    now: now.toISOString(),
+    source: 'schedule',
+    dashboard,
+    wait_minutes: SEND_OFFSET_MINUTES[type] || undefined,
+  });
   return { type, started: run?.id };
 }
 
