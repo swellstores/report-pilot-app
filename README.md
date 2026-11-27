@@ -507,3 +507,7 @@ be deactivated.
 ## Support
 
 For help with Report Pilot, email support@swell.is.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
