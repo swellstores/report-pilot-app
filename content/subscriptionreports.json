@@ -2,35 +2,30 @@
   "$schema": "https://json.swell.store/content.json",
   "collection": "subscriptionreports",
   "label": "Subscription reports",
-  "description": "Subscription activity for a single reporting period.",
   "fields": [
     {
       "id": "period_label",
       "label": "Period",
       "type": "text",
-      "readonly": true,
-      "description": "Human-readable label for the reporting period."
+      "readonly": true
     },
     {
       "id": "period_start",
       "label": "Period start",
       "type": "datetime",
-      "readonly": true,
-      "description": "When the period starts (shown in your local time)."
+      "readonly": true
     },
     {
       "id": "period_end",
       "label": "Period end",
       "type": "datetime",
-      "readonly": true,
-      "description": "When the period ends (shown in your local time)."
+      "readonly": true
     },
     {
       "id": "currency",
       "label": "Currency",
       "type": "text",
-      "readonly": true,
-      "description": "Currency the amounts are reported in."
+      "readonly": true
     },
     {
       "id": "active_count",
@@ -50,15 +45,13 @@
       "id": "new_count",
       "label": "New",
       "type": "number",
-      "readonly": true,
-      "description": "Subscriptions started in this period."
+      "readonly": true
     },
     {
       "id": "canceled_count",
       "label": "Canceled",
       "type": "number",
-      "readonly": true,
-      "description": "Subscriptions canceled in this period."
+      "readonly": true
     },
     {
       "id": "net_change",
@@ -73,7 +66,6 @@
       "type": "component",
       "component": "ReportSummary",
       "readonly": true,
-      "description": "Headline figures for this period. Hover the info icon on a figure for what it counts.",
       "params": {
         "note_key": "truncated",
         "note": "This store has more subscriptions than the report reads, so some figures and lists cover only part of them.",
@@ -105,8 +97,7 @@
             {
               "key": "new_change_pct",
               "label": "New change",
-              "type": "change",
-              "hint": "Percentage change in new subscriptions compared with the previous period."
+              "type": "change"
             },
             {
               "key": "net_change",
@@ -117,14 +108,12 @@
           [
             {
               "key": "canceled_count",
-              "label": "Canceled",
-              "hint": "Subscriptions canceled in this period."
+              "label": "Canceled"
             },
             {
               "key": "canceled_change_pct",
               "label": "Canceled change",
               "type": "change",
-              "hint": "Percentage change in cancellations compared with the previous period.",
               "tone": "neutral"
             },
             {
@@ -159,7 +148,7 @@
       "type": "component",
       "component": "ReportTable",
       "readonly": true,
-      "description": "Running subscriptions by plan, highest monthly revenue first, up to 10.",
+      "description": "Highest monthly revenue first, up to 10",
       "params": {
         "empty": "No subscriptions are running.",
         "columns": [
@@ -192,7 +181,7 @@
       "type": "component",
       "component": "ReportTable",
       "readonly": true,
-      "description": "Subscriptions canceled in this period, highest monthly value first, up to 10. Click a name to open the customer.",
+      "description": "Highest monthly value first, up to 10",
       "params": {
         "empty": "No subscriptions were canceled in this period.",
         "columns": [
@@ -228,7 +217,7 @@
       "type": "component",
       "component": "ReportTable",
       "readonly": true,
-      "description": "Subscriptions whose renewal payment failed, largest amount first, up to 10.",
+      "description": "Largest amount first, up to 10",
       "params": {
         "empty": "No renewal payments have failed.",
         "columns": [
@@ -266,7 +255,7 @@
       "label": "Partial",
       "type": "boolean",
       "readonly": true,
-      "description": "Set when a read hit its page ceiling, so counts are a lower bound."
+      "description": "Yes when the store had more records than one report reads, so counts are a minimum."
     }
   ],
   "views": [

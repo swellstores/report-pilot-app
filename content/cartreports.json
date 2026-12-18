@@ -2,42 +2,36 @@
   "$schema": "https://json.swell.store/content.json",
   "collection": "cartreports",
   "label": "Abandoned cart reports",
-  "description": "Abandoned and recovered carts for a single reporting period.",
   "fields": [
     {
       "id": "period_label",
       "label": "Period",
       "type": "text",
-      "readonly": true,
-      "description": "Human-readable label for the reporting period."
+      "readonly": true
     },
     {
       "id": "period_start",
       "label": "Period start",
       "type": "datetime",
-      "readonly": true,
-      "description": "When the period starts (shown in your local time)."
+      "readonly": true
     },
     {
       "id": "period_end",
       "label": "Period end",
       "type": "datetime",
-      "readonly": true,
-      "description": "When the period ends (shown in your local time)."
+      "readonly": true
     },
     {
       "id": "currency",
       "label": "Currency",
       "type": "text",
-      "readonly": true,
-      "description": "Currency the amounts are reported in."
+      "readonly": true
     },
     {
       "id": "abandoned_count",
       "label": "Abandoned carts",
       "type": "number",
-      "readonly": true,
-      "description": "Carts abandoned in this period."
+      "readonly": true
     },
     {
       "id": "abandoned_value",
@@ -57,15 +51,13 @@
       "id": "recovery_rate_pct",
       "label": "Recovery rate %",
       "type": "percent",
-      "readonly": true,
-      "description": "Recovered carts as a share of abandoned carts."
+      "readonly": true
     },
     {
       "id": "abandoned_change_pct",
       "label": "vs previous",
       "type": "percent",
-      "readonly": true,
-      "description": "Percentage change in abandoned carts compared with the previous period."
+      "readonly": true
     },
     {
       "id": "summary",
@@ -73,7 +65,6 @@
       "type": "component",
       "component": "ReportSummary",
       "readonly": true,
-      "description": "Headline figures for this period. Hover the info icon on a figure for what it counts.",
       "params": {
         "note_key": "truncated",
         "note": "This period, or the one before it used for comparison, had more abandoned carts than the report reads, so some figures cover only part of it and the counts are a lower bound.",
@@ -88,7 +79,6 @@
               "key": "abandoned_change_pct",
               "label": "Abandoned change",
               "type": "change",
-              "hint": "Percentage change in abandoned carts compared with the previous period.",
               "tone": "neutral"
             },
             {
@@ -120,8 +110,7 @@
             {
               "key": "recovery_rate_pct",
               "label": "Recovery rate",
-              "type": "percent",
-              "hint": "Recovered carts as a share of abandoned carts."
+              "type": "percent"
             },
             {
               "key": "recovered_revenue",
@@ -139,7 +128,7 @@
       "type": "component",
       "component": "ReportTable",
       "readonly": true,
-      "description": "The highest-value carts abandoned in this period, up to 10. Click a name to open the customer.",
+      "description": "Highest value first, up to 10",
       "params": {
         "empty": "No carts were abandoned in this period.",
         "columns": [
@@ -184,7 +173,7 @@
       "type": "component",
       "component": "ReportTable",
       "readonly": true,
-      "description": "The products with the most value left in this period's abandoned carts, up to 10.",
+      "description": "Most value left first, up to 10",
       "params": {
         "empty": "No carts were abandoned in this period.",
         "columns": [
@@ -222,7 +211,7 @@
       "label": "Partial",
       "type": "boolean",
       "readonly": true,
-      "description": "Set when a read hit its page ceiling, so counts are a lower bound."
+      "description": "Yes when the store had more records than one report reads, so counts are a minimum."
     }
   ],
   "views": [

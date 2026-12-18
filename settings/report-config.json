@@ -1,17 +1,15 @@
 {
   "$schema": "https://json.swell.store/setting.json",
   "label": "Reports",
-  "description": "Choose which reports are emailed, how often each one runs, and who receives them.",
   "actions": [
     {
       "id": "send_now",
       "label": "Send a report now",
       "function": "send-report-now",
-      "hint": "Generate a report and email it right away, without waiting for its schedule.",
       "loading_label": "Sending…",
       "modal": {
         "title": "Send a report now",
-        "description": "Each report covers its most recent full period: the previous day, the 7 or 14 days before today, or the previous calendar month. The inventory report shows stock as it is now. It goes to the recipients for that report.",
+        "description": "Each report covers its most recent full period: the previous day, the 7 or 14 days before today, or the previous calendar month. The inventory report shows stock as it is now.",
         "submit_label": "Send",
         "fields": [
           {
@@ -55,7 +53,7 @@
             "id": "only_to",
             "type": "email",
             "label": "Send only to",
-            "description": "Optional. Enter one address to send a test to just that address. Leave it empty to send to the report's recipients.",
+            "description": "Leave empty to send to the report's recipients.",
             "placeholder": "name@example.com"
           }
         ]
@@ -68,7 +66,6 @@
       "type": "boolean",
       "ui": "toggle",
       "label": "Send scheduled reports",
-      "description": "Master switch. Turn off to stop every scheduled report without uninstalling the app.",
       "default": true
     },
     {
@@ -76,14 +73,14 @@
       "type": "boolean",
       "ui": "toggle",
       "label": "Send even when there is nothing to report",
-      "description": "When off, a report is skipped if its period had nothing in it — no paid orders, no products sold, no discounted orders, no customers, no stock running low, no abandoned carts, or no subscription activity.",
+      "description": "When off, a report is skipped if its period had nothing in it.",
       "default": false
     },
     {
       "id": "recipients",
       "type": "tags",
       "label": "Recipients",
-      "description": "Email addresses that receive every report that is switched on. To send a report to someone else as well, add them under that report's tab. Leave both empty to keep reports in the dashboard without emailing anyone.",
+      "description": "Get every report that's on. Add people for one report under its tab. Leave both empty to keep reports in the dashboard without emailing anyone.",
       "placeholder": "finance@example.com"
     },
     {
@@ -94,7 +91,7 @@
           "admin_span": 2,
           "type": "select",
           "label": "Time zone",
-          "description": "Reports are sent at the Send at time, in this time zone, and each day, week and month starts at its midnight. Swell doesn't share the time zone from Settings → General with apps, so choose the same one here.",
+          "description": "Days, weeks and months start at midnight in this time zone. Choose the same one as in Settings → General.",
           "default": "GMT",
           "options": [
             {
@@ -484,7 +481,7 @@
           "admin_span": 1,
           "type": "select",
           "label": "Send at",
-          "description": "The time reports are sent, in the chosen time zone. Each report arrives within a few minutes of it.",
+          "description": "Reports arrive within a few minutes of this time.",
           "default": "8",
           "options": [
             {
@@ -593,8 +590,7 @@
       "component": "SettingsSection",
       "readonly": true,
       "params": {
-        "title": "Each report",
-        "description": "Switch each report on, choose how often it runs, and add anyone who should get only that report."
+        "title": "Each report"
       }
     },
     {
@@ -613,7 +609,7 @@
           "id": "period",
           "type": "select",
           "label": "Reporting period",
-          "description": "Daily arrives every day, weekly every Monday, every 2 weeks on alternate Mondays, monthly on the 1st — at the Send at time above.",
+          "description": "Weekly arrives on Mondays, every 2 weeks on alternate Mondays, monthly on the 1st.",
           "default": "weekly",
           "options": [
             {
@@ -638,7 +634,6 @@
           "id": "sales_recipients",
           "type": "tags",
           "label": "Also send this report to",
-          "description": "These addresses get only the sales report, in addition to the main recipients list.",
           "placeholder": "name@example.com"
         },
         {
@@ -646,7 +641,7 @@
           "type": "boolean",
           "ui": "toggle",
           "label": "Include top products",
-          "description": "Lists the 10 products that earned the most. The report shows 5, with Show more for the rest; the email lists 5. Turn off to leave the list out of the report and email.",
+          "description": "The 10 products that earned the most. The email lists 5.",
           "default": true
         },
         {
@@ -654,7 +649,6 @@
           "type": "boolean",
           "ui": "toggle",
           "label": "Include daily breakdown",
-          "description": "Adds a day-by-day table of orders and revenue.",
           "default": true
         }
       ]
@@ -699,7 +693,6 @@
           "id": "customers_recipients",
           "type": "tags",
           "label": "Also send this report to",
-          "description": "These addresses get only the customer report, in addition to the main recipients list.",
           "placeholder": "name@example.com"
         },
         {
@@ -707,7 +700,7 @@
           "type": "boolean",
           "ui": "toggle",
           "label": "Include top customers",
-          "description": "Lists the 10 customers who spent the most. The report shows 5, with Show more for the rest; the email lists 5. Turn off to leave customer names out of the report and email.",
+          "description": "The 10 customers who spent the most. The email lists 5.",
           "default": true
         }
       ]
@@ -752,14 +745,13 @@
           "id": "inventory_recipients",
           "type": "tags",
           "label": "Also send this report to",
-          "description": "These addresses get only the inventory report, in addition to the main recipients list.",
           "placeholder": "name@example.com"
         },
         {
           "id": "low_stock_threshold",
           "type": "number",
           "label": "Low stock threshold",
-          "description": "Stock-tracked products and variants at or below this level are listed as low. Each report lists up to 50 out-of-stock and low items.",
+          "description": "Stock-tracked products and variants at or below this level are low. Each report lists up to 50 out-of-stock and low items.",
           "default": 5,
           "min": 0,
           "max": 1000
@@ -806,7 +798,6 @@
           "id": "products_recipients",
           "type": "tags",
           "label": "Also send this report to",
-          "description": "These addresses get only the product report, in addition to the main recipients list.",
           "placeholder": "name@example.com"
         },
         {
@@ -859,7 +850,6 @@
           "id": "discounts_recipients",
           "type": "tags",
           "label": "Also send this report to",
-          "description": "These addresses get only the discount report, in addition to the main recipients list.",
           "placeholder": "name@example.com"
         }
       ]
@@ -904,7 +894,6 @@
           "id": "carts_recipients",
           "type": "tags",
           "label": "Also send this report to",
-          "description": "These addresses get only the abandoned cart report, in addition to the main recipients list.",
           "placeholder": "name@example.com"
         }
       ]
@@ -949,7 +938,6 @@
           "id": "subscriptions_recipients",
           "type": "tags",
           "label": "Also send this report to",
-          "description": "These addresses get only the subscription report, in addition to the main recipients list.",
           "placeholder": "name@example.com"
         }
       ]

@@ -2,7 +2,7 @@
   "$schema": "https://json.swell.store/notification.json",
   "collection": "inventoryreports",
   "label": "Inventory report",
-  "description": "Emails the out-of-stock and low-stock report to the recipients listed in the Report Pilot app settings each time a snapshot is taken.",
+  "description": "Sent to the recipients in the app settings each time a snapshot is taken.",
   "method": "email",
   "event": "created",
   "enabled": true,

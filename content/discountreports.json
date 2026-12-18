@@ -2,35 +2,31 @@
   "$schema": "https://json.swell.store/content.json",
   "collection": "discountreports",
   "label": "Discount reports",
-  "description": "Discount and coupon usage for a single reporting period.",
   "fields": [
     {
       "id": "period_label",
       "label": "Period",
       "type": "text",
-      "readonly": true,
-      "description": "Human-readable label for the reporting period."
+      "readonly": true
     },
     {
       "id": "period_start",
       "label": "Period start",
       "type": "datetime",
-      "readonly": true,
-      "description": "When the period starts (shown in your local time)."
+      "readonly": true
     },
     {
       "id": "period_end",
       "label": "Period end",
       "type": "datetime",
       "readonly": true,
-      "description": "When the period ends (shown in your local time). Orders from this moment on fall in the next period."
+      "description": "Orders from this moment on fall in the next period."
     },
     {
       "id": "currency",
       "label": "Currency",
       "type": "text",
-      "readonly": true,
-      "description": "Currency the amounts are reported in."
+      "readonly": true
     },
     {
       "id": "order_count",
@@ -64,8 +60,7 @@
       "id": "discounted_order_count",
       "label": "Discounted orders",
       "type": "number",
-      "readonly": true,
-      "description": "Orders that had any discount."
+      "readonly": true
     },
     {
       "id": "discounted_revenue",
@@ -78,8 +73,7 @@
       "id": "discounted_order_pct",
       "label": "Discounted orders %",
       "type": "percent",
-      "readonly": true,
-      "description": "Share of orders that had a discount."
+      "readonly": true
     },
     {
       "id": "discount_rate_pct",
@@ -92,15 +86,13 @@
       "id": "discounted_aov",
       "label": "Discounted average order",
       "type": "currency",
-      "readonly": true,
-      "description": "Average order value of orders with a discount."
+      "readonly": true
     },
     {
       "id": "full_price_aov",
       "label": "Full-price average order",
       "type": "currency",
-      "readonly": true,
-      "description": "Average order value of orders without a discount."
+      "readonly": true
     },
     {
       "id": "prev_discount_total",
@@ -113,8 +105,7 @@
       "id": "discount_change_pct",
       "label": "Discount change %",
       "type": "percent",
-      "readonly": true,
-      "description": "Percentage change in discounts given compared with the previous period."
+      "readonly": true
     },
     {
       "id": "summary",
@@ -122,7 +113,6 @@
       "type": "component",
       "component": "ReportSummary",
       "readonly": true,
-      "description": "Headline figures for this period. Hover the info icon on a figure for what it counts.",
       "params": {
         "note_key": "truncated",
         "note": "This period had more discounted orders than the report reads, so the coupons and promotions list covers only part of it. The figures above are complete.",
@@ -144,7 +134,6 @@
               "key": "discount_change_pct",
               "label": "Discount change",
               "type": "change",
-              "hint": "Percentage change in discounts given compared with the previous period.",
               "tone": "neutral"
             }
           ],
@@ -156,14 +145,12 @@
             },
             {
               "key": "discounted_order_count",
-              "label": "Discounted orders",
-              "hint": "Orders that had any discount."
+              "label": "Discounted orders"
             },
             {
               "key": "discounted_order_pct",
               "label": "Discounted orders %",
-              "type": "percent",
-              "hint": "Share of orders that had a discount."
+              "type": "percent"
             }
           ],
           [
@@ -190,14 +177,12 @@
             {
               "key": "discounted_aov",
               "label": "Discounted average order",
-              "type": "currency",
-              "hint": "Average order value of orders with a discount."
+              "type": "currency"
             },
             {
               "key": "full_price_aov",
               "label": "Full-price average order",
-              "type": "currency",
-              "hint": "Average order value of orders without a discount."
+              "type": "currency"
             }
           ]
         ]
@@ -209,7 +194,7 @@
       "type": "component",
       "component": "ReportTable",
       "readonly": true,
-      "description": "Each coupon and promotion used in this period, largest discount first, up to 10.",
+      "description": "Largest discount first, up to 10",
       "params": {
         "empty": "No coupons or promotions were used in this period.",
         "columns": [
@@ -263,7 +248,7 @@
       "label": "Partial",
       "type": "boolean",
       "readonly": true,
-      "description": "Set when a read hit its page ceiling, so the breakdown is partial."
+      "description": "Yes when the store had more records than one report reads, so the breakdown is partial."
     }
   ],
   "views": [

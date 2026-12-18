@@ -2,35 +2,31 @@
   "$schema": "https://json.swell.store/content.json",
   "collection": "productreports",
   "label": "Product reports",
-  "description": "Product sales performance for a single reporting period.",
   "fields": [
     {
       "id": "period_label",
       "label": "Period",
       "type": "text",
-      "readonly": true,
-      "description": "Human-readable label for the reporting period."
+      "readonly": true
     },
     {
       "id": "period_start",
       "label": "Period start",
       "type": "datetime",
-      "readonly": true,
-      "description": "When the period starts (shown in your local time)."
+      "readonly": true
     },
     {
       "id": "period_end",
       "label": "Period end",
       "type": "datetime",
       "readonly": true,
-      "description": "When the period ends (shown in your local time). Orders from this moment on fall in the next period."
+      "description": "Orders from this moment on fall in the next period."
     },
     {
       "id": "currency",
       "label": "Currency",
       "type": "text",
-      "readonly": true,
-      "description": "Currency the amounts are reported in."
+      "readonly": true
     },
     {
       "id": "products_sold_count",
@@ -50,8 +46,7 @@
       "id": "units_sold",
       "label": "Units sold",
       "type": "number",
-      "readonly": true,
-      "description": "Total units sold across all products."
+      "readonly": true
     },
     {
       "id": "item_revenue",
@@ -73,7 +68,6 @@
       "type": "component",
       "component": "ReportSummary",
       "readonly": true,
-      "description": "Headline figures for this period. Hover the info icon on a figure for what it counts.",
       "params": {
         "note_key": "truncated",
         "note": "This store has more orders or products than the report reads, so some figures and lists cover only part of the period.",
@@ -98,8 +92,7 @@
           [
             {
               "key": "units_sold",
-              "label": "Units sold",
-              "hint": "Total units sold across all products."
+              "label": "Units sold"
             },
             {
               "key": "item_revenue",
@@ -124,7 +117,7 @@
       "type": "component",
       "component": "ReportTable",
       "readonly": true,
-      "description": "Best sellers in this period, ranked by item revenue.",
+      "description": "Ranked by item revenue",
       "params": {
         "empty": "No products sold in this period.",
         "columns": [

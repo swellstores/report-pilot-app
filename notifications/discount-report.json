@@ -2,7 +2,7 @@
   "$schema": "https://json.swell.store/notification.json",
   "collection": "discountreports",
   "label": "Discount report",
-  "description": "Emails the discount and coupon usage summary to the recipients listed in the Report Pilot app settings each time a report is generated.",
+  "description": "Sent to the recipients in the app settings each time a report is generated.",
   "method": "email",
   "event": "created",
   "enabled": true,

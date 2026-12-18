@@ -2,28 +2,25 @@
   "$schema": "https://json.swell.store/content.json",
   "collection": "inventoryreports",
   "label": "Inventory reports",
-  "description": "A snapshot of out-of-stock and low-stock products and variants.",
   "fields": [
     {
       "id": "period_label",
       "label": "Date",
       "type": "text",
-      "readonly": true,
-      "description": "Day the snapshot was taken."
+      "readonly": true
     },
     {
       "id": "snapshot_at",
       "label": "Snapshot taken",
       "type": "datetime",
-      "readonly": true,
-      "description": "When stock levels were checked (shown in your local time)."
+      "readonly": true
     },
     {
       "id": "low_stock_threshold",
       "label": "Low stock threshold",
       "type": "number",
       "readonly": true,
-      "description": "Stock at or below this level counts as low. Set in the app settings."
+      "description": "Set in the app settings"
     },
     {
       "id": "tracked_count",
@@ -59,7 +56,6 @@
       "type": "component",
       "component": "ReportSummary",
       "readonly": true,
-      "description": "Headline figures for this snapshot. Hover the info icon on a figure for what it counts.",
       "params": {
         "note_key": "truncated",
         "note": "This store has more products, variants or recent orders than the report reads, so some items may be missing and the counts and days left are approximate.",

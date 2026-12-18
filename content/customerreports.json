@@ -2,35 +2,31 @@
   "$schema": "https://json.swell.store/content.json",
   "collection": "customerreports",
   "label": "Customer reports",
-  "description": "Customer activity for a single reporting period.",
   "fields": [
     {
       "id": "period_label",
       "label": "Period",
       "type": "text",
-      "readonly": true,
-      "description": "Human-readable label for the reporting period."
+      "readonly": true
     },
     {
       "id": "period_start",
       "label": "Period start",
       "type": "datetime",
-      "readonly": true,
-      "description": "When the period starts (shown in your local time)."
+      "readonly": true
     },
     {
       "id": "period_end",
       "label": "Period end",
       "type": "datetime",
       "readonly": true,
-      "description": "When the period ends (shown in your local time). Orders from this moment on fall in the next period."
+      "description": "Orders from this moment on fall in the next period."
     },
     {
       "id": "currency",
       "label": "Currency",
       "type": "text",
-      "readonly": true,
-      "description": "Currency the amounts are reported in."
+      "readonly": true
     },
     {
       "id": "customer_count",
@@ -50,8 +46,7 @@
       "id": "customer_change_pct",
       "label": "Change vs previous period",
       "type": "percent",
-      "readonly": true,
-      "description": "Percentage change in customers compared with the previous period."
+      "readonly": true
     },
     {
       "id": "new_customer_count",
@@ -78,15 +73,13 @@
       "id": "repeat_rate_pct",
       "label": "Repeat rate %",
       "type": "percent",
-      "readonly": true,
-      "description": "Share of this period's customers who are repeat buyers."
+      "readonly": true
     },
     {
       "id": "returning_rate_pct",
       "label": "Returning rate %",
       "type": "percent",
-      "readonly": true,
-      "description": "Share of this period's customers who are returning customers."
+      "readonly": true
     },
     {
       "id": "average_spend",
@@ -101,7 +94,6 @@
       "type": "component",
       "component": "ReportSummary",
       "readonly": true,
-      "description": "Headline figures for this period. Hover the info icon on a figure for what it counts.",
       "params": {
         "note_key": "truncated",
         "note": "This period, or the one before it used for comparison, had more customers or orders than the report reads, so some figures cover only part of it and the counts are a lower bound.",
@@ -120,8 +112,7 @@
             {
               "key": "customer_change_pct",
               "label": "Change vs previous period",
-              "type": "change",
-              "hint": "Percentage change in customers compared with the previous period."
+              "type": "change"
             }
           ],
           [
@@ -138,8 +129,7 @@
             {
               "key": "returning_rate_pct",
               "label": "Returning rate",
-              "type": "percent",
-              "hint": "Share of this period's customers who are returning customers."
+              "type": "percent"
             }
           ],
           [
@@ -151,8 +141,7 @@
             {
               "key": "repeat_rate_pct",
               "label": "Repeat rate",
-              "type": "percent",
-              "hint": "Share of this period's customers who are repeat buyers."
+              "type": "percent"
             },
             {
               "key": "average_spend",
@@ -170,7 +159,7 @@
       "type": "component",
       "component": "ReportTable",
       "readonly": true,
-      "description": "The customers who spent the most in this period, up to 10. Amounts are paid orders less refunds. Click a name to open their customer page.",
+      "description": "Up to 10. Amounts are paid orders less refunds.",
       "params": {
         "empty": "No customers placed a paid order in this period, or Include top customers is turned off in the app settings.",
         "columns": [
@@ -209,7 +198,7 @@
       "label": "Partial",
       "type": "boolean",
       "readonly": true,
-      "description": "Set when a read hit its page ceiling, so counts are a lower bound."
+      "description": "Yes when the store had more records than one report reads, so counts are a minimum."
     }
   ],
   "views": [
